@@ -2,5 +2,6 @@
 User-agent: *
 Allow: /
 Disallow: /maile/
+Disallow: /generator/
 
 Sitemap: https://sundayswimmingclub.pl/sitemap.xml

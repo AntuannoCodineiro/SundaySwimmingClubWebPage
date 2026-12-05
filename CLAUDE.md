@@ -11,7 +11,7 @@ Prawdziwa, responsywna strona klubu pływackiego z Poznania. Powstaje na bazie k
 
 ## Decyzje
 
-- **Technologia:** czysty HTML, CSS i JS, bez frameworka i bez kroku budowania. Wspólne elementy (menu, stopka) trzeba powtórzyć na każdej stronie, więc trzymaj je w jednym wzorcu i kopiuj świadomie. Można dodać mały skrypt wstawiający menu i stopkę, jeśli to uprości pracę, ale strona ma działać po otwarciu plików z dysku i na zwykłym hostingu statycznym.
+- **Technologia:** czysty HTML, CSS i JS, bez frameworka. Pliki HTML w katalogu głównym są gotowe (strona działa po otwarciu z dysku i na hostingu statycznym), ale powstają z generatora w `generator/` (sam Node, bez zależności), który trzyma wspólne elementy w jednym wzorcu. Patrz „Praca nad stroną”.
 - **Podstrony (osobne pliki):** `index.html` (start), `klub.html`, `oferta.html`, `oplaty.html`, `galeria.html`, `faq.html`, `kontakt.html`, `rezerwacje.html`, plus `polityka-prywatnosci.html`. Regulamin zajęć nie jest publikowany na stronie (dostępny na zajęciach).
 - **Język:** tylko polski.
 - **Formularze:** wysyłka przez Web3Forms lub Formspree na `sundayswimmingclubpoznan@gmail.com`. Klucz/endpoint są w jednym miejscu w konfiguracji (`js/config.js`). Klucz Web3Forms jest publiczny z założenia (strona statyczna), więc jest wpisany w repozytorium. Nie wpisuj tam żadnych tajnych kluczy.
@@ -23,7 +23,7 @@ Prawdziwa, responsywna strona klubu pływackiego z Poznania. Powstaje na bazie k
 ## Marka
 
 - Turkus `#2EC5B6`, róż `#FF5EA2`, czerń `#0B0B0B`, biel `#FFFFFF`. Czepki mają własne barwy marki (`#46A2A6`, `#CE6389`), zostają jak są.
-- Nagłówki: Unbounded. Tekst: Hanken Grotesk. Etykiety: DM Mono (Google Fonts).
+- Nagłówki: Unbounded. Tekst: Hanken Grotesk. Etykiety: DM Mono. Czcionki są hostowane lokalnie w `fonts/`, strona nie łączy się z Google Fonts.
 - Motywy: czepki wynurzające się zza falującej linii wody, czepek jako miernik miejsc w grupie. Kolor czepka nie oznacza poziomu grupy (decyzja klienta).
 - Ton: na luzie, bez typowych haseł reklamowych. Teksty z prototypu są roboczymi propozycjami, FAQ, kadra i opis klubu pochodzą od klienta i mają zostać.
 
@@ -34,8 +34,18 @@ Prawdziwa, responsywna strona klubu pływackiego z Poznania. Powstaje na bazie k
 - Kadra: Albert Warzocha (medale Mistrzostw Polski), Kacper Matysiak (dawniej zawodnik, trener).
 - Doświadczenie: 15 lat zawodniczo, 5 lat w zawodzie trenera.
 - Opłaty (45 min): solo 1× 160 zł, 4× 600 zł + plan 150 zł, 8× 1150 zł + plan 150 zł, sam plan solo 200 zł. Para: 1× 200 zł, 4× 750 zł. Analiza wideo 300 zł (+200 zł plan). Próbny trening grupowy 100 zł. Zajęcia grupowe (sezon wiosna 2027): Freshman, MiddleMan, MiddleMan+ 75 zł za trening 45 min, PRO 105 zł za trening 90 min. Ceny pakietów grupowych są ustalane indywidualnie (informacja od klienta). Na stronie zapisów (rezerwacje) cen nie pokazujemy, są tylko w „Opłatach”.
-- Harmonogram grupowy (sezon wiosna 2027) jest w jednej liście `HARMONOGRAM` w generatorze stron, z niej powstają tabela w rezerwacjach i lista zajęć w formularzu grupowym. Opisy grup (`GRUPY`) są roboczymi propozycjami do czasu tekstów od klienta i powtarzają się w rezerwacjach, formularzu i na stronie Klub.
+- Harmonogram grupowy (sezon wiosna 2027) jest w jednej liście `HARMONOGRAM` w `generator/wspolne.mjs`, z niej powstają tabela w rezerwacjach i lista zajęć w formularzu grupowym. Opisy grup (`GRUPY`) są roboczymi propozycjami do czasu tekstów od klienta i powtarzają się w rezerwacjach, formularzu i na stronie Klub.
 - Pola formularzy: imię, nazwisko, e-mail, telefon, preferowany basen. Formularz indywidualny dodatkowo: solo lub para. Formularz grupowy zamiast basenu ma listę zajęć (dzień, godzina, grupa, basen). Dwa osobne formularze: grupowy i indywidualny.
+
+## Praca nad stroną (komputer i sesje w chmurze, np. z telefonu)
+
+- Na początku `git pull`, żeby nie pracować na starej wersji.
+- Teksty, układ stron, menu, stopkę, SEO i politykę prywatności zmieniaj w `generator/` (`gen.mjs` strony, `wspolne.mjs` wspólne elementy i dane, `polityka.mjs`), nie w plikach `*.html` w katalogu głównym, bo zostaną nadpisane. Potem uruchom `node generator/gen.mjs` (generuje HTML, `sitemap.xml`, `robots.txt`) i sprawdź `git diff`, czy zmieniło się tylko to, co miało.
+- `css/styl.css`, `js/`, `img/`, `fonts/` i `maile/` edytuje się bezpośrednio.
+- Podgląd jak na GitHub Pages: `node generator/serwer.mjs` (domyślnie port 8765).
+- Po wykonanym i sprawdzonym zadaniu zrób commit i push na `main` bez pytania (GitHub Pages publikuje z `main`). Jeśli sesja może pracować tylko na osobnej gałęzi, powiedz o tym i zaproponuj scalenie.
+- Repozytorium jest publiczne. Nie commituj list zadań i notatek (`ZADANIA*.md`, `ROZMOWA-Z-KACPREM.md`), materiałów klienta (`assets/`, `reference/`) ani tajnych kluczy.
+- Zmiany szablonów maili w `maile/` trzeba jeszcze wkleić ręcznie w panelu EmailJS.
 
 ## Do uzupełnienia przez klienta (nie zgaduj, oznacz w kodzie jako TODO)
 
