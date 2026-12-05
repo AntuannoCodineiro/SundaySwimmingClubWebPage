@@ -245,7 +245,7 @@ strony.push({
       provider: { '@type': 'SportsClub', name: NAZWA, url: `${BASE}/` }, areaServed: { '@type': 'City', name: 'Poznań' },
       offers: [
         { '@type': 'Offer', name: 'Pakiet 20 × 45 min (MiddleMan, MiddleMan+)', price: '1500', priceCurrency: 'PLN' },
-        { '@type': 'Offer', name: 'Pakiet 20 × 90 min (PRO)', price: '2200', priceCurrency: 'PLN' },
+        { '@type': 'Offer', name: 'Pakiet 20 × 90 min (PRO)', price: '2100', priceCurrency: 'PLN' },
         { '@type': 'Offer', name: 'Trening 45 min (Freshman, MiddleMan, MiddleMan+)', price: '75', priceCurrency: 'PLN' },
         { '@type': 'Offer', name: 'Trening PRO 90 min', price: '105', priceCurrency: 'PLN' },
         { '@type': 'Offer', name: 'Próbny trening grupowy', price: '100', priceCurrency: 'PLN' },
@@ -337,7 +337,7 @@ strony.push({
           <div class="pudelko"><p class="etykieta">Analiza wideo</p><h2>Analiza techniki</h2><p>Nagranie podwodne stylu z 3 kątów, wspólna analiza i trening z materiałami do pracy (ok. 60 minut).</p>
             <table><tbody>${wiersz('Analiza + trening', '300 zł')}${wiersz('Dodatkowo plan', '+200 zł')}</tbody></table></div>
           <div class="pudelko"><p class="etykieta">Grupowe</p><h2>Trening w grupie</h2><p>Przyjdź na zajęcia grupowe i sprawdź, czy to odpowiedni format dla Ciebie.</p>
-            <table><tbody>${wiersz('MiddleMan, MiddleMan+', '1500 zł', 'pakiet 20 × 45 min, cena za osobę')}${wiersz('PRO', '2200 zł', 'pakiet 20 × 90 min, cena za osobę')}${wiersz('Freshman, MiddleMan, MiddleMan+', '75 zł', 'trening 45 min')}${wiersz('PRO', '105 zł', 'trening 90 min')}${wiersz('Próbny trening w grupie', '100 zł')}</tbody></table></div>
+            <table><tbody>${wiersz('MiddleMan, MiddleMan+', '1500 zł', 'pakiet 20 × 45 min, cena za osobę')}${wiersz('PRO', '2100 zł', 'pakiet 20 × 90 min, cena za osobę')}${wiersz('Freshman, MiddleMan, MiddleMan+', '75 zł', 'trening 45 min')}${wiersz('PRO', '105 zł', 'trening 90 min')}${wiersz('Próbny trening w grupie', '100 zł')}</tbody></table></div>
         </div>
         <div class="przyciski"><a class="przycisk" href="rezerwacje?tryb=grupa">Zapisz się do grupy</a><a class="przycisk przycisk--kontur" href="rezerwacje?tryb=solo">Umów solo / parę</a></div>
       </div>
