@@ -88,11 +88,11 @@
         <div>
           
           <div class="przelacznik przelacznik--tryb" role="group" aria-label="Rodzaj zajęć">
-            <button type="button" data-tryb="indywidualne" aria-pressed="true">Indywidualne: solo / para</button>
-            <button type="button" data-tryb="grupowe" aria-pressed="false">Grupowe</button>
+            <button type="button" data-tryb="grupowe" aria-pressed="true">Grupowe</button>
+            <button type="button" data-tryb="indywidualne" aria-pressed="false">Indywidualne: solo / para</button>
           </div>
 
-          <div data-panel="indywidualne">
+          <div data-panel="indywidualne" hidden>
             <form class="formularz" data-formularz data-typ="indywidualne" data-nazwa="Zapis na zajęcia indywidualne" data-temat="Zapis: zajęcia indywidualne" novalidate>
               <div class="segment" role="radiogroup" aria-label="Solo czy w parze">
                 <label><input type="radio" name="forma" value="solo" checked><span>Solo</span></label>
@@ -109,11 +109,11 @@
             <div class="sukces" tabindex="-1" role="status"><img src="img/czepek-turkusowy.webp" width="90" height="77" alt=""><h3>Zgłoszenie przyjęte</h3><p data-opis>Trener potwierdzi zgłoszenie mailowo lub telefonicznie.</p></div>
           </div>
 
-          <div data-panel="grupowe" hidden>
+          <div data-panel="grupowe">
             <form class="formularz" data-formularz data-typ="grupowe" data-nazwa="Zapis na zajęcia grupowe" data-temat="Zapis: zajęcia grupowe" novalidate>
               <div class="dwa"><div class="pole"><label for="r-g-imie"><small>Imię</small><input id="r-g-imie" name="imie" required autocomplete="given-name" data-blad="Podaj imię." type="text"></label><p class="pole-blad" id="r-g-imie-blad"></p></div><div class="pole"><label for="r-g-nazwisko"><small>Nazwisko</small><input id="r-g-nazwisko" name="nazwisko" required autocomplete="family-name" data-blad="Podaj nazwisko." type="text"></label><p class="pole-blad" id="r-g-nazwisko-blad"></p></div></div>
               <div class="dwa"><div class="pole"><label for="r-g-email"><small>E-mail</small><input id="r-g-email" name="email" required autocomplete="email" data-blad="Podaj poprawny adres e-mail." type="email" inputmode="email"></label><p class="pole-blad" id="r-g-email-blad"></p></div><div class="pole"><label for="r-g-tel"><small>Telefon</small><input id="r-g-tel" name="telefon" required autocomplete="tel" data-blad="Podaj numer telefonu (min. 9 cyfr)." type="tel" inputmode="tel"></label><p class="pole-blad" id="r-g-tel-blad"></p></div></div>
-              <div class="pole"><label for="r-g-zajecia"><small>Wybierz zajęcia, sezon wiosna 2027</small><select id="r-g-zajecia" name="zajecia" required data-blad="Wybierz grupę i termin." data-wybor-zajec><option value="">Wybierz grupę i termin</option><optgroup label="Poniedziałek, POSiR Grunwald"><option value="Poniedziałek 16:00–16:45, MiddleMan, POSiR Grunwald" data-basen="POSiR Grunwald" data-opis="MiddleMan, 45 min: Pływasz, ale chcesz robić to lepiej i z większą świadomością.">16:00–16:45 · MiddleMan</option><option value="Poniedziałek 16:45–17:30, MiddleMan, POSiR Grunwald" data-basen="POSiR Grunwald" data-opis="MiddleMan, 45 min: Pływasz, ale chcesz robić to lepiej i z większą świadomością.">16:45–17:30 · MiddleMan</option></optgroup><optgroup label="Wtorek, POSiR Rataje"><option value="Wtorek 18:15–19:45, PRO, POSiR Rataje" data-basen="POSiR Rataje" data-opis="PRO, 90 min: Przygotowania sportowe i praca na wyniku.">18:15–19:45 · PRO</option></optgroup><optgroup label="Środa, POSiR Chwiałka"><option value="Środa 16:00–17:30, PRO, POSiR Chwiałka" data-basen="POSiR Chwiałka" data-opis="PRO, 90 min: Przygotowania sportowe i praca na wyniku.">16:00–17:30 · PRO</option></optgroup><optgroup label="Czwartek, POSiR Rataje"><option value="Czwartek 18:15–19:45, PRO, POSiR Rataje" data-basen="POSiR Rataje" data-opis="PRO, 90 min: Przygotowania sportowe i praca na wyniku.">18:15–19:45 · PRO</option></optgroup><optgroup label="Piątek, POSiR Grunwald"><option value="Piątek 16:00–16:45, MiddleMan, POSiR Grunwald" data-basen="POSiR Grunwald" data-opis="MiddleMan, 45 min: Pływasz, ale chcesz robić to lepiej i z większą świadomością.">16:00–16:45 · MiddleMan</option><option value="Piątek 16:45–17:30, MiddleMan, POSiR Grunwald" data-basen="POSiR Grunwald" data-opis="MiddleMan, 45 min: Pływasz, ale chcesz robić to lepiej i z większą świadomością.">16:45–17:30 · MiddleMan</option></optgroup><optgroup label="Niedziela, POSiR Rataje"><option value="Niedziela 8:30–10:00, PRO, POSiR Rataje" data-basen="POSiR Rataje" data-opis="PRO, 90 min: Przygotowania sportowe i praca na wyniku.">8:30–10:00 · PRO</option><option value="Niedziela 10:00–10:45, MiddleMan, POSiR Rataje" data-basen="POSiR Rataje" data-opis="MiddleMan, 45 min: Pływasz, ale chcesz robić to lepiej i z większą świadomością.">10:00–10:45 · MiddleMan</option><option value="Niedziela 10:45–11:30, MiddleMan, POSiR Rataje" data-basen="POSiR Rataje" data-opis="MiddleMan, 45 min: Pływasz, ale chcesz robić to lepiej i z większą świadomością.">10:45–11:30 · MiddleMan</option></optgroup><optgroup label="Inne"><option value="Freshman (od 2027), terminy do ustalenia" data-opis="Freshman, 45 min: Dla osób na początku albo z lękiem przed wodą. Terminy podamy wkrótce.">Freshman, od 2027, terminy wkrótce</option><option value="Do ustalenia, proszę o dobór grupy" data-opis="Pomożemy dobrać odpowiednią grupę do Twoich umiejętności.">Nie wiem, proszę o dobór grupy</option></optgroup></select></label><p class="pole-podpowiedz" data-opis-grupy hidden></p><p class="pole-blad" id="r-g-zajecia-blad"></p></div><input type="hidden" name="basen" value="">
+              <div class="pole"><label for="r-g-zajecia"><small>Wybierz zajęcia, sezon wiosna 2027</small><select id="r-g-zajecia" name="zajecia" required data-blad="Wybierz grupę i termin." data-wybor-zajec><option value="">Wybierz grupę i termin</option><optgroup label="Poniedziałek, POSiR Grunwald"><option value="Poniedziałek 16:00–16:45, MiddleMan, POSiR Grunwald" data-basen="POSiR Grunwald" data-opis="MiddleMan, 45 min: Pływasz, ale chcesz robić to lepiej i z większą świadomością.">16:00–16:45 · MiddleMan</option><option value="Poniedziałek 16:45–17:30, MiddleMan+, POSiR Grunwald" data-basen="POSiR Grunwald" data-opis="MiddleMan+, 45 min: Regularne treningi z planem i widocznym postępem.">16:45–17:30 · MiddleMan+</option></optgroup><optgroup label="Środa, POSiR Chwiałka"><option value="Środa 16:00–17:30, PRO, POSiR Chwiałka" data-basen="POSiR Chwiałka" data-opis="PRO, 90 min: Przygotowania sportowe i praca na wyniku.">16:00–17:30 · PRO</option></optgroup><optgroup label="Czwartek, POSiR Rataje"><option value="Czwartek 18:15–19:45, PRO, POSiR Rataje" data-basen="POSiR Rataje" data-opis="PRO, 90 min: Przygotowania sportowe i praca na wyniku.">18:15–19:45 · PRO</option></optgroup><optgroup label="Piątek, POSiR Grunwald"><option value="Piątek 16:00–16:45, MiddleMan, POSiR Grunwald" data-basen="POSiR Grunwald" data-opis="MiddleMan, 45 min: Pływasz, ale chcesz robić to lepiej i z większą świadomością.">16:00–16:45 · MiddleMan</option><option value="Piątek 16:45–17:30, MiddleMan+, POSiR Grunwald" data-basen="POSiR Grunwald" data-opis="MiddleMan+, 45 min: Regularne treningi z planem i widocznym postępem.">16:45–17:30 · MiddleMan+</option></optgroup><optgroup label="Niedziela, POSiR Rataje"><option value="Niedziela 8:30–10:00, PRO, POSiR Rataje" data-basen="POSiR Rataje" data-opis="PRO, 90 min: Przygotowania sportowe i praca na wyniku.">8:30–10:00 · PRO</option><option value="Niedziela 10:00–10:45, MiddleMan+, POSiR Rataje" data-basen="POSiR Rataje" data-opis="MiddleMan+, 45 min: Regularne treningi z planem i widocznym postępem.">10:00–10:45 · MiddleMan+</option><option value="Niedziela 10:45–11:30, MiddleMan, POSiR Rataje" data-basen="POSiR Rataje" data-opis="MiddleMan, 45 min: Pływasz, ale chcesz robić to lepiej i z większą świadomością.">10:45–11:30 · MiddleMan</option></optgroup><optgroup label="Inne"><option value="Freshman (od 2027), terminy do ustalenia" data-opis="Freshman, 45 min: Dla osób na początku albo z lękiem przed wodą. Terminy podamy wkrótce.">Freshman, od 2027, terminy wkrótce</option><option value="Do ustalenia, proszę o dobór grupy" data-opis="Pomożemy dobrać odpowiednią grupę do Twoich umiejętności.">Nie wiem, proszę o dobór grupy</option></optgroup></select></label><p class="pole-podpowiedz" data-opis-grupy hidden></p><p class="pole-blad" id="r-g-zajecia-blad"></p></div><input type="hidden" name="basen" value="">
               <div class="pole-puste" aria-hidden="true"><label>Nie wypełniaj tego pola <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
               <p class="formularz-info">Wysyłając formularz, zgadzasz się, że odezwiemy się w sprawie zajęć. Szczegóły w <a href="polityka-prywatnosci">polityce prywatności</a>.</p>
               <div class="komunikat" role="alert"></div>
@@ -123,7 +123,7 @@
           </div>
         </div>
         <div>
-          <div data-dla="grupowe" hidden>
+          <div data-dla="grupowe">
             <p class="etykieta" style="margin-bottom:10px">Grupy</p>
             <ul class="grupy-opisy">
               <li><b>Freshman</b><span>45 min</span><p>Dla osób na początku albo z lękiem przed wodą. Terminy wkrótce.</p></li>
@@ -134,28 +134,24 @@
             <p class="etykieta" style="margin:28px 0 10px">Harmonogram zajęć grupowych, sezon wiosna 2027</p>
             <ul class="harmonogram">
               <li class="dzien">
-                <div class="dzien-gora"><h3>Poniedziałek</h3><p>POSiR Grunwald</p></div>
-                <ul><li><time>16:00–16:45</time><span>MiddleMan</span></li><li><time>16:45–17:30</time><span>MiddleMan</span></li></ul>
+                <div class="dzien-gora"><h3>Poniedziałek</h3><p>POSiR Grunwald</p><p class="dzien-okres">01.02–21.05.2027</p></div>
+                <ul><li><time>16:00–16:45</time><span>MiddleMan</span></li><li><time>16:45–17:30</time><span>MiddleMan+</span></li></ul>
               </li>
               <li class="dzien">
-                <div class="dzien-gora"><h3>Wtorek</h3><p>POSiR Rataje</p></div>
-                <ul><li><time>18:15–19:45</time><span>PRO</span></li></ul>
-              </li>
-              <li class="dzien">
-                <div class="dzien-gora"><h3>Środa</h3><p>POSiR Chwiałka</p></div>
+                <div class="dzien-gora"><h3>Środa</h3><p>POSiR Chwiałka</p><p class="dzien-okres">03.02–16.05.2027</p></div>
                 <ul><li><time>16:00–17:30</time><span>PRO</span></li></ul>
               </li>
               <li class="dzien">
-                <div class="dzien-gora"><h3>Czwartek</h3><p>POSiR Rataje</p></div>
+                <div class="dzien-gora"><h3>Czwartek</h3><p>POSiR Rataje</p><p class="dzien-okres">04.02–17.05.2027</p></div>
                 <ul><li><time>18:15–19:45</time><span>PRO</span></li></ul>
               </li>
               <li class="dzien">
-                <div class="dzien-gora"><h3>Piątek</h3><p>POSiR Grunwald</p></div>
-                <ul><li><time>16:00–16:45</time><span>MiddleMan</span></li><li><time>16:45–17:30</time><span>MiddleMan</span></li></ul>
+                <div class="dzien-gora"><h3>Piątek</h3><p>POSiR Grunwald</p><p class="dzien-okres">05.02–18.05.2027</p></div>
+                <ul><li><time>16:00–16:45</time><span>MiddleMan</span></li><li><time>16:45–17:30</time><span>MiddleMan+</span></li></ul>
               </li>
               <li class="dzien">
-                <div class="dzien-gora"><h3>Niedziela</h3><p>POSiR Rataje</p></div>
-                <ul><li><time>8:30–10:00</time><span>PRO</span></li><li><time>10:00–10:45</time><span>MiddleMan</span></li><li><time>10:45–11:30</time><span>MiddleMan</span></li></ul>
+                <div class="dzien-gora"><h3>Niedziela</h3><p>POSiR Rataje</p><p class="dzien-okres">31.01–20.05.2027</p></div>
+                <ul><li><time>8:30–10:00</time><span>PRO</span></li><li><time>10:00–10:45</time><span>MiddleMan+</span></li><li><time>10:45–11:30</time><span>MiddleMan</span></li></ul>
               </li>
             </ul>
             <p class="zapisy-info">Zapisujesz się formularzem obok albo kontaktujesz się z nami bezpośrednio: <a href="tel:+48501066121">501 066 121</a>, <a href="mailto:sundayswimmingclubpoznan@gmail.com">sundayswimmingclubpoznan@gmail.com</a>. W grupie jest 8 miejsc i 2 miejsca rezerwowe.</p>

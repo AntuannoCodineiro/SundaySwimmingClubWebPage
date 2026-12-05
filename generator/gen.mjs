@@ -79,7 +79,7 @@ strony.push({
         <div class="hero-tresc">
           <h1>Poniedziałek?<br>Wtorek?<br><span class="t">Sunday.</span></h1>
           <p>Klub pływacki w Poznaniu: nauka pływania i treningi w grupie, solo albo w parze. Dla tych, którzy chcą regularności, wspierających ludzi obok i planu, który zna ich poziom i nada cel.</p>
-          <a class="przycisk" href="rezerwacje?tryb=solo">Zapisz się na pierwsze zajęcia</a>
+          <a class="przycisk" href="rezerwacje">Zapisz się na pierwsze zajęcia</a>
         </div>
         <figure class="hero-foto">
           <div class="hero-zdjecie">${foto('trenerzy-turkus', 'Dwóch trenerów klubu w turkusowych koszulkach na hali basenowej', { sizes: '(max-width: 899px) 90vw, 460px', lazy: false, fetch: 'high', widths: [480, 800, 1200], pos: '50% 30%' })}</div>
@@ -241,9 +241,11 @@ strony.push({
   ${jsonld([
     {
       '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Zajęcia grupowe z pływania',
-      name: 'Zajęcia grupowe', description: 'Trening pływacki w grupie na pływalniach w Poznaniu. Grupy są dobierane do poziomu, pakiety grupowe ustalamy indywidualnie.',
+      name: 'Zajęcia grupowe', description: 'Trening pływacki w grupie na pływalniach w Poznaniu. Grupy są dobierane do poziomu, zajęcia także w pakietach po 20 treningów.',
       provider: { '@type': 'SportsClub', name: NAZWA, url: `${BASE}/` }, areaServed: { '@type': 'City', name: 'Poznań' },
       offers: [
+        { '@type': 'Offer', name: 'Pakiet 20 × 45 min (MiddleMan, MiddleMan+)', price: '1500', priceCurrency: 'PLN' },
+        { '@type': 'Offer', name: 'Pakiet 20 × 90 min (PRO)', price: '2200', priceCurrency: 'PLN' },
         { '@type': 'Offer', name: 'Trening 45 min (Freshman, MiddleMan, MiddleMan+)', price: '75', priceCurrency: 'PLN' },
         { '@type': 'Offer', name: 'Trening PRO 90 min', price: '105', priceCurrency: 'PLN' },
         { '@type': 'Offer', name: 'Próbny trening grupowy', price: '100', priceCurrency: 'PLN' },
@@ -335,7 +337,7 @@ strony.push({
           <div class="pudelko"><p class="etykieta">Analiza wideo</p><h2>Analiza techniki</h2><p>Nagranie podwodne stylu z 3 kątów, wspólna analiza i trening z materiałami do pracy (ok. 60 minut).</p>
             <table><tbody>${wiersz('Analiza + trening', '300 zł')}${wiersz('Dodatkowo plan', '+200 zł')}</tbody></table></div>
           <div class="pudelko"><p class="etykieta">Grupowe</p><h2>Trening w grupie</h2><p>Przyjdź na zajęcia grupowe i sprawdź, czy to odpowiedni format dla Ciebie.</p>
-            <table><tbody>${wiersz('Freshman, MiddleMan, MiddleMan+', '75 zł', 'trening 45 min')}${wiersz('PRO', '105 zł', 'trening 90 min')}${wiersz('Próbny trening w grupie', '100 zł')}${wiersz('Pakiety grupowe', 'ustalane indywidualnie', '', 'tekst')}</tbody></table></div>
+            <table><tbody>${wiersz('MiddleMan, MiddleMan+', '1500 zł', 'pakiet 20 × 45 min, cena za osobę')}${wiersz('PRO', '2200 zł', 'pakiet 20 × 90 min, cena za osobę')}${wiersz('Freshman, MiddleMan, MiddleMan+', '75 zł', 'trening 45 min')}${wiersz('PRO', '105 zł', 'trening 90 min')}${wiersz('Próbny trening w grupie', '100 zł')}</tbody></table></div>
         </div>
         <div class="przyciski"><a class="przycisk" href="rezerwacje?tryb=grupa">Zapisz się do grupy</a><a class="przycisk przycisk--kontur" href="rezerwacje?tryb=solo">Umów solo / parę</a></div>
       </div>
@@ -467,9 +469,8 @@ strony.push({
 });
 
 /* REZERWACJE */
-// TODO (klient): potwierdzić harmonogram przed publikacją
 const dzienHarmonogramu = (d) => `<li class="dzien">
-                <div class="dzien-gora"><h3>${d.dzien}</h3><p>${d.basen}</p></div>
+                <div class="dzien-gora"><h3>${d.dzien}</h3><p>${d.basen}</p><p class="dzien-okres">${d.okres}</p></div>
                 <ul>${d.zajecia.map(([g, n]) => `<li><time>${g}</time><span>${n}</span></li>`).join('')}</ul>
               </li>`;
 strony.push({
@@ -483,7 +484,7 @@ strony.push({
       <div class="kontener">
 ${zapisy('r', {
   urlTryb: true,
-  prawa: `          <div data-dla="grupowe" hidden>
+  prawa: `          <div data-dla="grupowe">
             <p class="etykieta" style="margin-bottom:10px">Grupy</p>
             <ul class="grupy-opisy">
               ${GRUPY.map((gr) => `<li><b>${gr.nazwa}</b><span>${gr.czas}</span><p>${gr.opis}${gr.uwaga ? ` ${gr.uwaga}.` : ''}</p></li>`).join('\n              ')}

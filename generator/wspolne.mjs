@@ -4,15 +4,14 @@ export const NAZWA = 'Sunday Swimming Club';
 export const MAIL = 'sundayswimmingclubpoznan@gmail.com';
 export const TEL = '501 066 121';
 export const TEL_LINK = '+48501066121';
-/* TODO (klient): potwierdzić harmonogram na sezon wiosna 2027 (w notatce od klienta wszystkie zajęcia poza PRO mają nazwę Middleman, bez plusa) i dopisać terminy grupy Freshman */
+/* TODO (klient): dopisać terminy grupy Freshman */
 export const SEZON = 'wiosna 2027';
 export const HARMONOGRAM = [
-  { dzien: 'Poniedziałek', basen: 'POSiR Grunwald', zajecia: [['16:00–16:45', 'MiddleMan'], ['16:45–17:30', 'MiddleMan']] },
-  { dzien: 'Wtorek', basen: 'POSiR Rataje', zajecia: [['18:15–19:45', 'PRO']] },
-  { dzien: 'Środa', basen: 'POSiR Chwiałka', zajecia: [['16:00–17:30', 'PRO']] },
-  { dzien: 'Czwartek', basen: 'POSiR Rataje', zajecia: [['18:15–19:45', 'PRO']] },
-  { dzien: 'Piątek', basen: 'POSiR Grunwald', zajecia: [['16:00–16:45', 'MiddleMan'], ['16:45–17:30', 'MiddleMan']] },
-  { dzien: 'Niedziela', basen: 'POSiR Rataje', zajecia: [['8:30–10:00', 'PRO'], ['10:00–10:45', 'MiddleMan'], ['10:45–11:30', 'MiddleMan']] },
+  { dzien: 'Poniedziałek', basen: 'POSiR Grunwald', okres: '01.02–21.05.2027', zajecia: [['16:00–16:45', 'MiddleMan'], ['16:45–17:30', 'MiddleMan+']] },
+  { dzien: 'Środa', basen: 'POSiR Chwiałka', okres: '03.02–16.05.2027', zajecia: [['16:00–17:30', 'PRO']] },
+  { dzien: 'Czwartek', basen: 'POSiR Rataje', okres: '04.02–17.05.2027', zajecia: [['18:15–19:45', 'PRO']] },
+  { dzien: 'Piątek', basen: 'POSiR Grunwald', okres: '05.02–18.05.2027', zajecia: [['16:00–16:45', 'MiddleMan'], ['16:45–17:30', 'MiddleMan+']] },
+  { dzien: 'Niedziela', basen: 'POSiR Rataje', okres: '31.01–20.05.2027', zajecia: [['8:30–10:00', 'PRO'], ['10:00–10:45', 'MiddleMan+'], ['10:45–11:30', 'MiddleMan']] },
 ];
 /* TODO (klient): robocze opisy grup, klub dośle właściwe teksty */
 export const GRUPY = [
@@ -163,11 +162,11 @@ export function zapisy(p, { naglowek: h2 = '', prawa, urlTryb = false }) {
         <div>
           ${h2 ? `<h2>${h2}</h2>` : ''}
           <div class="przelacznik przelacznik--tryb" role="group" aria-label="Rodzaj zajęć">
-            <button type="button" data-tryb="indywidualne" aria-pressed="true">Indywidualne: solo / para</button>
-            <button type="button" data-tryb="grupowe" aria-pressed="false">Grupowe</button>
+            <button type="button" data-tryb="grupowe" aria-pressed="true">Grupowe</button>
+            <button type="button" data-tryb="indywidualne" aria-pressed="false">Indywidualne: solo / para</button>
           </div>
 
-          <div data-panel="indywidualne">
+          <div data-panel="indywidualne" hidden>
             <form class="formularz" data-formularz data-typ="indywidualne" data-nazwa="Zapis na zajęcia indywidualne" data-temat="Zapis: zajęcia indywidualne" novalidate>
               <div class="segment" role="radiogroup" aria-label="Solo czy w parze">
                 <label><input type="radio" name="forma" value="solo" checked><span>Solo</span></label>
@@ -182,7 +181,7 @@ export function zapisy(p, { naglowek: h2 = '', prawa, urlTryb = false }) {
             <div class="sukces" tabindex="-1" role="status"><img src="img/czepek-turkusowy.webp" width="90" height="77" alt=""><h3>Zgłoszenie przyjęte</h3><p data-opis>Trener potwierdzi zgłoszenie mailowo lub telefonicznie.</p></div>
           </div>
 
-          <div data-panel="grupowe" hidden>
+          <div data-panel="grupowe">
             <form class="formularz" data-formularz data-typ="grupowe" data-nazwa="Zapis na zajęcia grupowe" data-temat="Zapis: zajęcia grupowe" novalidate>
               ${imieNazw('g', zajeciaGrupowe(`${p}-g-zajecia`))}
               ${pulapka}

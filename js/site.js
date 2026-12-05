@@ -196,12 +196,12 @@
       b.addEventListener('click', function () { ustaw(b.dataset.tryb); });
     });
 
-    var start = 'indywidualne';
+    var start = 'grupowe';
     if (box.hasAttribute('data-url-tryb')) {
       var m = /[?&]tryb=([a-z]+)/.exec(location.search);
-      if (m) {
-        if (m[1] === 'grupa' || m[1] === 'grupowe') start = 'grupowe';
-        else if (m[1] === 'para') {
+      if (m && (m[1] === 'solo' || m[1] === 'para' || m[1] === 'indywidualne')) {
+        start = 'indywidualne';
+        if (m[1] === 'para') {
           var radio = box.querySelector('input[name="forma"][value="para"]');
           if (radio) radio.checked = true;
         }
