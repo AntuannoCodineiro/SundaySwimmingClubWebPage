@@ -40,7 +40,7 @@ export const czepek = (k, kl = '', alt = '', s = false) =>
 /* ---------- wspólne fragmenty ---------- */
 const MENU = [
   ['klub', 'Klub'], ['oferta', 'Oferta'], ['oplaty', 'Opłaty'], ['galeria', 'Galeria'],
-  ['faq', 'FAQ'], ['kontakt', 'Kontakt'], ['rezerwacje', 'Rezerwacje', 'rez'],
+  ['faq', 'FAQ'], ['kontakt', 'Kontakt'], ['rezerwacje', 'Zapisy', 'rez'],
 ];
 
 function naglowek(aktywna) {
