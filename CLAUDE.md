@@ -33,8 +33,9 @@ Prawdziwa, responsywna strona klubu pływackiego z Poznania. Powstaje na bazie k
 - Pływalnie: POSiR Grunwald, Winogrady, Rataje, Chwiałka.
 - Kadra: Albert Warzocha (medale Mistrzostw Polski), Kacper Matysiak (dawniej zawodnik, trener).
 - Doświadczenie: 15 lat zawodniczo, 5 lat w zawodzie trenera.
-- Opłaty (45 min): solo 1× 160 zł, 4× 600 zł + plan 150 zł, 8× 1150 zł + plan 150 zł, sam plan solo 200 zł. Para: 1× 200 zł, 4× 750 zł. Analiza wideo 300 zł (+200 zł plan). Próbny trening grupowy 100 zł. Ceny pakietów grupowych są ustalane indywidualnie (informacja od klienta).
-- Pola formularzy: imię, nazwisko, e-mail, telefon, preferowany basen. Formularz indywidualny dodatkowo: solo lub para. Dwa osobne formularze: grupowy i indywidualny.
+- Opłaty (45 min): solo 1× 160 zł, 4× 600 zł + plan 150 zł, 8× 1150 zł + plan 150 zł, sam plan solo 200 zł. Para: 1× 200 zł, 4× 750 zł. Analiza wideo 300 zł (+200 zł plan). Próbny trening grupowy 100 zł. Zajęcia grupowe (sezon wiosna 2027): Freshman, MiddleMan, MiddleMan+ 75 zł za trening 45 min, PRO 105 zł za trening 90 min. Ceny pakietów grupowych są ustalane indywidualnie (informacja od klienta). Na stronie zapisów (rezerwacje) cen nie pokazujemy, są tylko w „Opłatach”.
+- Harmonogram grupowy (sezon wiosna 2027) jest w jednej liście `HARMONOGRAM` w generatorze stron, z niej powstają tabela w rezerwacjach i lista zajęć w formularzu grupowym. Opisy grup (`GRUPY`) są roboczymi propozycjami do czasu tekstów od klienta i powtarzają się w rezerwacjach, formularzu i na stronie Klub.
+- Pola formularzy: imię, nazwisko, e-mail, telefon, preferowany basen. Formularz indywidualny dodatkowo: solo lub para. Formularz grupowy zamiast basenu ma listę zajęć (dzień, godzina, grupa, basen). Dwa osobne formularze: grupowy i indywidualny.
 
 ## Do uzupełnienia przez klienta (nie zgaduj, oznacz w kodzie jako TODO)
 

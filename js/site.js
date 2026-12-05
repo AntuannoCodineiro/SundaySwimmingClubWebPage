@@ -308,9 +308,15 @@
 
   document.querySelectorAll('select[data-wybor-zajec]').forEach(function (lista) {
     var basen = lista.closest('form').querySelector('input[name="basen"]');
+    var podpowiedz = lista.closest('.pole').querySelector('[data-opis-grupy]');
     lista.addEventListener('change', function () {
       var opcja = lista.options[lista.selectedIndex];
       basen.value = (opcja && opcja.dataset.basen) || '';
+      if (podpowiedz) {
+        var opis = (opcja && opcja.dataset.opis) || '';
+        podpowiedz.textContent = opis;
+        podpowiedz.hidden = !opis;
+      }
     });
   });
 
