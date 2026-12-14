@@ -277,6 +277,12 @@
     }, function (err) { clearTimeout(limit); throw err; });
   }
 
+  /* zdarzenie piksela Meta po udanej wysyłce, tylko za zgodą na marketing i bez danych z formularza */
+  function zdarzeniePiksela(form) {
+    if (!window.fbq || !zgody.stan().marketingowe) return;
+    window.fbq('track', form.dataset.typ === 'kontakt' ? 'Lead' : 'SubmitApplication');
+  }
+
   function wyslijMailZwrotny(form) {
     var m = CONF.mailZwrotny || {};
     var typ = form.dataset.typ;
@@ -354,6 +360,7 @@
       przycisk.textContent = 'Wysyłam…';
       wyslij(form).then(function () {
         wyslijMailZwrotny(form);
+        zdarzeniePiksela(form);
         form.hidden = true;
         if (sukces) {
           var opis = sukces.querySelector('[data-opis]');

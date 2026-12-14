@@ -24,7 +24,9 @@ window.SSC_CONFIG = {
   analityka: {
     /* Identyfikator pomiaru Google Analytics 4. Skrypt Google ładuje się dopiero po zgodzie
        na statystyki w banerze cookies. */
-    gaId: 'G-YWJBJ44WZN'
+    gaId: 'G-YWJBJ44WZN',
+    /* Identyfikator piksela Meta (Facebook). Piksel ładuje się dopiero po zgodzie na marketing. */
+    metaPixelId: '1506631998056784'
   },
   instagram: {
     url: 'https://www.instagram.com/sunday_swimming_club/',
