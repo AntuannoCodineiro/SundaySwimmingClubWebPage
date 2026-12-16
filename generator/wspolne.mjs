@@ -4,18 +4,18 @@ export const NAZWA = 'Sunday Swimming Club';
 export const MAIL = 'sundayswimmingclubpoznan@gmail.com';
 export const TEL = '501 066 121';
 export const TEL_LINK = '+48501066121';
-/* TODO (klient): dopisać terminy grupy Freshman */
 export const SEZON = 'wiosna 2027';
 export const HARMONOGRAM = [
-  { dzien: 'Poniedziałek', basen: 'POSiR Grunwald', okres: '01.02–21.05.2027', zajecia: [['16:00–16:45', 'MiddleMan'], ['16:45–17:30', 'MiddleMan+']] },
-  { dzien: 'Środa', basen: 'POSiR Chwiałka', okres: '03.02–16.05.2027', zajecia: [['16:00–17:30', 'PRO']] },
-  { dzien: 'Czwartek', basen: 'POSiR Rataje', okres: '04.02–17.05.2027', zajecia: [['18:15–19:45', 'PRO']] },
-  { dzien: 'Piątek', basen: 'POSiR Grunwald', okres: '05.02–18.05.2027', zajecia: [['16:00–16:45', 'MiddleMan'], ['16:45–17:30', 'MiddleMan+']] },
-  { dzien: 'Niedziela', basen: 'POSiR Rataje', okres: '31.01–20.05.2027', zajecia: [['8:30–10:00', 'PRO'], ['10:00–10:45', 'MiddleMan+'], ['10:45–11:30', 'MiddleMan']] },
+  { dzien: 'Poniedziałek', basen: 'POSiR Grunwald', okres: '01.02–21.06.2027', zajecia: [['16:00–16:45', 'MiddleMan'], ['16:45–17:30', 'MiddleMan+']] },
+  { dzien: 'Środa', basen: 'POSiR Chwiałka', okres: '03.02–16.06.2027', zajecia: [['16:00–17:30', 'PRO']] },
+  { dzien: 'Czwartek', basen: 'POSiR Rataje', okres: '04.02–17.06.2027', zajecia: [['18:15–19:45', 'PRO']] },
+  { dzien: 'Czwartek', basen: 'POSiR Grunwald', okres: '04.02–17.06.2027', zajecia: [['16:00–17:30', 'PRO']] },
+  { dzien: 'Piątek', basen: 'POSiR Grunwald', okres: '05.02–18.06.2027', zajecia: [['16:00–16:45', 'MiddleMan'], ['16:45–17:30', 'MiddleMan+']] },
+  { dzien: 'Niedziela', basen: 'POSiR Rataje', okres: '31.01–20.06.2027', zajecia: [['8:30–10:00', 'PRO'], ['9:15–10:00', 'Freshman'], ['10:00–10:45', 'MiddleMan+'], ['10:45–11:30', 'MiddleMan']] },
 ];
 /* TODO (klient): robocze opisy grup, klub dośle właściwe teksty */
 export const GRUPY = [
-  { nazwa: 'Freshman', czas: '45 min', opis: 'Dla osób na początku albo z lękiem przed wodą.', uwaga: 'Terminy wkrótce' },
+  { nazwa: 'Freshman', czas: '45 min', opis: 'Dla osób na początku albo z lękiem przed wodą.' },
   { nazwa: 'MiddleMan', czas: '45 min', opis: 'Pływasz, ale chcesz robić to lepiej i z większą świadomością.' },
   { nazwa: 'MiddleMan+', czas: '45 min', opis: 'Regularne treningi z planem i widocznym postępem.' },
   { nazwa: 'PRO', czas: '90 min', opis: 'Przygotowania sportowe i praca na wyniku.' },
@@ -148,8 +148,7 @@ const opisGrupy = (n) => {
 export const zajeciaGrupowe = (id) => {
   const grupy = HARMONOGRAM.map((d) => `<optgroup label="${d.dzien}, ${d.basen}">${d.zajecia.map(([g, n]) =>
     `<option value="${esc(`${d.dzien} ${g}, ${n}, ${d.basen}`)}" data-basen="${esc(d.basen)}" data-opis="${esc(opisGrupy(n))}">${g} · ${n}</option>`).join('')}</optgroup>`).join('');
-  const fresh = GRUPY[0];
-  return `<div class="pole"><label for="${id}"><small>Wybierz zajęcia, sezon ${SEZON}</small><select id="${id}" name="zajecia" required data-blad="Wybierz grupę i termin." data-wybor-zajec><option value="">Wybierz grupę i termin</option>${grupy}<optgroup label="Inne"><option value="Freshman (od 2027), terminy do ustalenia" data-opis="${esc(`${fresh.nazwa}, ${fresh.czas}: ${fresh.opis} Terminy podamy wkrótce.`)}">Freshman, od 2027, terminy wkrótce</option><option value="Do ustalenia, proszę o dobór grupy" data-opis="Pomożemy dobrać odpowiednią grupę do Twoich umiejętności.">Nie wiem, proszę o dobór grupy</option></optgroup></select></label><p class="pole-podpowiedz" data-opis-grupy hidden></p><p class="pole-blad" id="${id}-blad"></p></div><input type="hidden" name="basen" value="">`;
+  return `<div class="pole"><label for="${id}"><small>Wybierz zajęcia, sezon ${SEZON}</small><select id="${id}" name="zajecia" required data-blad="Wybierz grupę i termin." data-wybor-zajec><option value="">Wybierz grupę i termin</option>${grupy}<optgroup label="Inne"><option value="Do ustalenia, proszę o dobór grupy" data-opis="Pomożemy dobrać odpowiednią grupę do Twoich umiejętności.">Nie wiem, proszę o dobór grupy</option></optgroup></select></label><p class="pole-podpowiedz" data-opis-grupy hidden></p><p class="pole-blad" id="${id}-blad"></p></div><input type="hidden" name="basen" value="">`;
 };
 export const pulapka = '<div class="pole-puste" aria-hidden="true"><label>Nie wypełniaj tego pola <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>';
 export const infoRodo = '<p class="formularz-info">Wysyłając formularz, zgadzasz się, że odezwiemy się w sprawie zajęć. Szczegóły w <a href="polityka-prywatnosci">polityce prywatności</a>.</p>';
